@@ -40,7 +40,7 @@ while cont:
         book_file = open('Books.json', 'w')
         json.dump(book_lists, book_file)
         book_file.close()
-        print(f"Successfully added '{book_name}.")
+        print(f"Successfully added '{book_name}'.")
 
     elif user_input == '2':
         while True:
