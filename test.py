@@ -18,7 +18,7 @@ cont = True
 while cont:
     user_input = input('\nMain Menu:\n1. Add a book to a list\n2. Remove a book from a list\n3. View book lists\n4. Random book selection\n5. Exit\nEnter the number that corresponds to the option you want to choose: ')
     
-    # compares user input to string to aviod ValueError if string is entered 
+    # compares user input to string to avoid ValueError if string is entered 
     if user_input == '1':
         # inner while loop is to help with input validation when user is asked which list they want to append a book to
         while True:
@@ -27,7 +27,12 @@ while cont:
                 break
             print('Please pick a number that corresponds to one of the given options: ')
         
-        book_name = input('Enter the name of the book you want to add: ')
+        while True:
+            # ensuring that user doesn't add an empty string to their lists
+            book_name = input('Enter the name of the book you want to add: ')
+            if book_name.strip() != '':
+                break
+            print('Book name can\'t be empty.')
         
         if which_list == '1':
             book_lists['to_be_read'].append(book_name)
@@ -52,21 +57,31 @@ while cont:
         book_name = input('Enter the name of the book you want to remove: ')
 
         if which_list == '1':
-            if book_name in book_lists['to_be_read']:
-                book_lists['to_be_read'].remove(book_name)
-                print(f"Removed '{book_name}' from To Be Read.")
+            for stored_book in book_lists['to_be_read']:
+                # ignores capitalization differences and accidental spaces so the book can still be removed if its in the list
+                if stored_book.strip().lower() == book_name.strip().lower():
+                    book_lists['to_be_read'].remove(stored_book)
+                    print(f"Removed '{stored_book}' from To Be Read.")
+                    break
+
             else:
                 print(f"'{book_name}' was not found in To Be Read.")
+
         elif which_list == '2':
-            if book_name in book_lists['currently_reading']:
-                book_lists['currently_reading'].remove(book_name)
-                print(f"Removed '{book_name}' from Currently Reading.")
+            for stored_book in book_lists['currently_reading']:
+                if stored_book.strip().lower() == book_name.strip().lower():
+                    book_lists['currently_reading'].remove(stored_book)
+                    print(f"Removed '{stored_book}' from Currently Reading.")
+                    break
             else:
                 print(f"'{book_name}' was not found in Currently Reading.")
+                
         elif which_list == '3':
-            if book_name in book_lists['finished']:
-                book_lists['finished'].remove(book_name)
-                print(f"Removed '{book_name}' from Finished.")
+            for stored_book in book_lists['finished']:
+                if stored_book.strip().lower() == book_name.strip().lower():
+                    book_lists['finished'].remove(stored_book)
+                    print(f"Removed '{stored_book}' from Finished.")
+                    break
             else:
                 print(f"'{book_name}' was not found in Finished.")
 
@@ -79,6 +94,7 @@ while cont:
         display_books(book_lists)
 
     elif user_input == '4':
+        # checks that list is not empty before calling random.choice to avoid IndexError
         if len(book_lists['to_be_read']) > 0:
             random_book = random.choice(book_lists['to_be_read'])
             print(f"\nYou should read '{random_book}' next!")
