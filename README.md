@@ -30,7 +30,7 @@ BookTracker runs through a continuous terminal loop that loads saved data when i
 Clone the repository: git clone https://github.com/medhabhupathiraju33/BookTracker.git
 
 ## Example Usage
-'''text
+```text
 Main Menu:
 1. Add a book to a list
 2. Remove a book from a list
@@ -99,7 +99,7 @@ Main Menu:
 5. Exit
 Enter the number that corresponds to the option you want to choose: 5
 Goodbye.
-'''text
+```
 
 ## Video Walkthrough
 [Video Walkthrough](https://youtu.be/_OmF4D6_AtE)
