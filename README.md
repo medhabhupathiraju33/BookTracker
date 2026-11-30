@@ -27,7 +27,10 @@ BookTracker runs through a continuous terminal loop that loads saved data when i
 - Built-In Library: Json, Random
 
 ## Setup Instructions
-Clone the repository: git clone https://github.com/medhabhupathiraju33/BookTracker.git
+1. Make sure you have python 3 and git installed on your system.
+2. Clone the repository: git clone https://github.com/medhabhupathiraju33/BookTracker.git
+3. Navigate into the project folder: cd BookTracker
+4. Run the program in your terminal: python3 main.py
 
 ## Example Usage
 ```text
@@ -101,7 +104,7 @@ Enter the number that corresponds to the option you want to choose: 5
 Goodbye.
 ```
 
-## Video Walkthrough
+## Demo
 [Video Walkthrough](https://youtu.be/_OmF4D6_AtE)
 
 ## Author
