@@ -2,7 +2,10 @@
  A simple command-line tool that helps readers track and organize their reading lists and manage their personal libraries.
 
 ## The Problem + Goal
- It can get tricky to manage a bunch of different lists of books (to be read, currently reading, finished). This solves the problem because it provides a convenient interface to safely store reading data.
+ It can get tricky to manage a bunch of different lists of books (to be read, currently reading, finished). This solves the problem because it provides a convenient interface to safely store reading data without losing your data between sessions.
+
+## How it Works
+BookTracker runs through a continuous terminal loop that loads saved data when it starts. It instantly saves updates to a local JSON file.
 
 ## MVP Scope - Version 1.0
 - [x] Main Menu: A continuous loop that provides an easy way to navigate the options.
@@ -11,7 +14,7 @@
 - [x] View Lists: Display the different lists of books directly in the terminal.
 - [x] Saving Data: Save the reading data locally to json file each time it's updated.
 
-![System Diagram](SystemDiagram.png)
+![System Diagram](UpdatedSystemDiagram.png)
 
 ## Future Plans
 - [ ] Be able to move books between the different lists
@@ -21,7 +24,83 @@
 
 ## Tech Stack
 - Language: Python 3
-- Built-In Library: Json, Random, Datetime
+- Built-In Library: Json, Random
+
+## Setup Instructions
+Clone the repository: git clone https://github.com/medhabhupathiraju33/BookTracker.git
+
+## Example Usage
+Main Menu:
+1. Add a book to a list
+2. Remove a book from a list
+3. View book lists
+4. Random book selection
+5. Exit
+Enter the number that corresponds to the option you want to choose: 3
+
+ ----- BOOK TRACKER -----
+To Be Read: ['To Kill a Mockingjay', 'The Great Gatsby']
+Currently Reading: []
+Finished: []
+-------------------------
+
+
+Main Menu:
+1. Add a book to a list
+2. Remove a book from a list
+3. View book lists
+4. Random book selection
+5. Exit
+Enter the number that corresponds to the option you want to choose: 1
+
+1. To Be Read
+2. Currently Reading
+3. Finished
+Which list do you want to add a book to? Enter the number that corresponds to the option you want to choose: 1   
+Enter the name of the book you want to add: The Hobbit
+Successfully added 'The Hobbit'.
+
+Main Menu:
+1. Add a book to a list
+2. Remove a book from a list
+3. View book lists
+4. Random book selection
+5. Exit
+Enter the number that corresponds to the option you want to choose: 2
+
+1. To Be Read
+2. Currently Reading
+3. Finished
+Which list do you want to remove a book from? Enter the number that corresponds to the option you want to choose: 1
+Enter the name of the book you want to remove: The Hobbit
+Removed 'The Hobbit' from To Be Read.
+
+Main Menu:
+1. Add a book to a list
+2. Remove a book from a list
+3. View book lists
+4. Random book selection
+5. Exit
+Enter the number that corresponds to the option you want to choose: 3
+
+ ----- BOOK TRACKER -----
+To Be Read: ['To Kill a Mockingjay', 'The Great Gatsby']
+Currently Reading: []
+Finished: []
+-------------------------
+
+
+Main Menu:
+1. Add a book to a list
+2. Remove a book from a list
+3. View book lists
+4. Random book selection
+5. Exit
+Enter the number that corresponds to the option you want to choose: 5
+Goodbye.
+
+## Video Walkthrough
+[Video Walkthrough](https://youtu.be/_OmF4D6_AtE)
 
 ## Author
 Medha Bhupathiraju, https://github.com/medhabhupathiraju33/
